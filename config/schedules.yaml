@@ -1,0 +1,19 @@
+jobs:
+  daily_user_sync:
+    schedule: "0 2 * * *"
+    source:
+      type: api
+      url: https://api.example.com/users
+    destination:
+      connection_string: postgresql://user:pass@db:5432/analytics
+      table: users_raw
+
+  hourly_metrics:
+    schedule: "0 * * * *"
+    source:
+      type: database
+      connection_string: postgresql://user:pass@db:5432/production
+      query: "SELECT * FROM metrics WHERE created_at > NOW() - INTERVAL '1 hour'"
+    destination:
+      connection_string: postgresql://user:pass@db:5432/analytics
+      table: metrics_hourly
