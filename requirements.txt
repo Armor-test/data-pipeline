@@ -6,7 +6,7 @@ PyYAML==5.4
 requests==2.25.1
 urllib3==1.26.5
 cryptography==3.4.7
-Pillow==8.3.1
+Pillow==12.2.0
 celery==5.1.2
 redis==3.5.3
 boto3==1.18.0
